@@ -11,7 +11,7 @@ Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot): Google Ant
 | # | Bạn hỏi / giao việc gì cho AI | AI trả lời / sinh ra gì (tóm tắt) | Bạn giữ, sửa hay bỏ – vì sao | Bạn kiểm chứng bằng cách nào (lệnh, test, kết quả) |
 |---|---|---|---|---|
 | 1 | Hãy đọc `TicketService.java` để giải thích luồng tìm kiếm và đổi trạng thái nhằm tìm nguyên nhân 3 lỗi B1, B2, B3 | Chỉ ra đúng 3 dòng lỗi trong `TicketService.java`: dòng 38 sort tăng dần (B1), dòng 22 cho `OPEN -> CLOSED` (B2), dòng 65 ghi `resolvedAt` khi `CLOSED` thay vì `RESOLVED` (B3) | **Giữ** cả 3 bản sửa tối thiểu vì đối chiếu đúng đặc tả Mục 3.4 và không làm ảnh hưởng các bước hợp lệ khác | Chạy `./gradlew test` (`TicketBugFixTest` 3/3 pass, `TuKiemTraTest` 2/2 pass) |
-| 2 |  |  |  |  |
+| 2 | Hãy thiết kế 3 API Mục 4.2 (`assign`, `sla-breaches`, `stats`) kèm bộ test `TicketFeatureTest` | Sinh 3 DTO (`AssignTicketRequest`, `SlaBreachResponse`, `TicketStatsResponse`), logic trong `TicketService`/`TicketController` và 4 test MockMvc | **Sửa nhẹ** test `phanCong` thêm kiểm tra email viết hoa có khoảng trắng để đảm bảo lưu chữ thường, và khởi tạo sẵn `LinkedHashMap` đủ 4 khoá trong `stats()` | Chạy `./gradlew test` (`TicketFeatureTest` 4/4 pass) |
 | 3 |  |  |  |  |
 | 4 |  |  |  |  |
 | 5 |  |  |  |  |
